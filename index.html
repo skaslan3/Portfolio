@@ -177,8 +177,39 @@
 <section class="Contact" id="Contact">
     <h2 class="heading">Neem <span>contact</span> op</h2>
     <div class="contact-content">
-        <p>Heb je een vraag, een vacature of een opdracht? Stuur me een bericht op LinkedIn.</p>
-        <a class="button" href="https://www.linkedin.com/in/semih-aslan-24099839b/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> Stuur een bericht op LinkedIn</a>
+        <p>Heb je een vraag, een vacature of een opdracht? Vul het formulier in of stuur me een bericht op LinkedIn.</p>
+        <form class="contact-form" id="contact-form" action="FORMULIER_URL" method="POST">
+            <div class="contact-veld">
+                <label for="naam">Naam</label>
+                <input type="text" id="naam" name="naam" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="contact-veld">
+                <label for="email">E-mailadres</label>
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="120" required>
+            </div>
+            <div class="contact-veld">
+                <label for="telefoon">Telefoonnummer (mag leeg blijven)</label>
+                <input type="tel" id="telefoon" name="telefoon" autocomplete="tel" maxlength="30">
+            </div>
+            <div class="contact-veld">
+                <label for="onderwerp">Onderwerp</label>
+                <input type="text" id="onderwerp" name="onderwerp" maxlength="120" required>
+            </div>
+            <div class="contact-veld breed">
+                <label for="bericht">Bericht</label>
+                <textarea id="bericht" name="bericht" rows="7" maxlength="5000" required></textarea>
+            </div>
+            <!-- Onzichtbaar veld tegen spambots -->
+            <div class="contact-extra" aria-hidden="true">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="contact-knoppen breed">
+                <button class="button" type="submit">Verstuur bericht</button>
+                <a class="button button-rand" href="https://www.linkedin.com/in/semih-aslan-24099839b/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+            <p class="contact-status breed" id="contact-status" role="status" aria-live="polite"></p>
+            <p class="contact-privacy breed">Ik gebruik je gegevens alleen om je bericht te beantwoorden.</p>
+        </form>
     </div>
 </section>
 

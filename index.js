@@ -1,3 +1,42 @@
+// Contactformulier: verstuur het bericht zonder de pagina te verlaten
+const contactForm = document.querySelector('#contact-form');
+const contactStatus = document.querySelector('#contact-status');
+
+contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const knop = contactForm.querySelector('button[type="submit"]');
+    const toon = (tekst, soort) => {
+        contactStatus.textContent = tekst;
+        contactStatus.className = 'contact-status breed ' + soort;
+    };
+
+    knop.disabled = true;
+    knop.textContent = 'Bezig met versturen...';
+    toon('', '');
+
+    try {
+        const antwoord = await fetch(contactForm.action, {
+            method: 'POST',
+            body: new URLSearchParams(new FormData(contactForm)),
+        });
+        const resultaat = await antwoord.json();
+
+        if (resultaat.ok) {
+            contactForm.reset();
+            toon('Bedankt! Je bericht is verstuurd.', 'goed');
+        } else if (resultaat.reden === 'ongeldig') {
+            toon('Controleer je e-mailadres en vul alle velden in.', 'fout');
+        } else {
+            toon('Het versturen lukt nu niet. Probeer het later nog eens of stuur me een bericht op LinkedIn.', 'fout');
+        }
+    } catch (fout) {
+        toon('Het versturen lukt nu niet. Probeer het later nog eens of stuur me een bericht op LinkedIn.', 'fout');
+    } finally {
+        knop.disabled = false;
+        knop.textContent = 'Verstuur bericht';
+    }
+});
+
 // Selecteer het menu-icoon en de navigatiebalk
 let menuicon = document.querySelector('#menu-icon');
 let navbar = document.querySelector('.navbar');

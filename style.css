@@ -316,6 +316,89 @@ span {
     margin-bottom: 3rem;
 }
 
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+    text-align: left;
+}
+.contact-form .breed {
+    grid-column: 1 / -1;
+}
+.contact-veld label {
+    display: block;
+    margin-bottom: .6rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.contact-veld input,
+.contact-veld textarea {
+    width: 100%;
+    padding: 1.2rem 1.4rem;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    background: var(--snd-bg-color);
+    border: .2rem solid #59627f;
+    border-radius: .8rem;
+    transition: border-color .3s ease;
+}
+.contact-veld textarea {
+    display: block;
+    resize: vertical;
+}
+.contact-veld input:focus,
+.contact-veld textarea:focus {
+    border-color: var(--main-color);
+}
+.contact-extra {
+    position: absolute;
+    left: -9999px;
+}
+.contact-knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.6rem;
+    margin-top: .8rem;
+}
+button.button {
+    cursor: pointer;
+}
+button.button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+.button-rand {
+    background: transparent;
+    color: var(--main-color);
+    box-shadow: inset 0 0 0 .2rem var(--main-color);
+}
+.button-rand:hover {
+    box-shadow: inset 0 0 0 .2rem var(--main-color), 0 0 1rem var(--main-color);
+}
+.button:focus-visible {
+    outline: .3rem solid var(--text-color);
+    outline-offset: .3rem;
+}
+.contact-form .contact-status,
+.contact-form .contact-privacy {
+    margin: 0;
+    text-align: center;
+}
+.contact-form .contact-privacy {
+    font-size: 1.3rem;
+    color: #b4bfd6;
+}
+.contact-status:empty {
+    display: none;
+}
+.contact-status.goed {
+    color: #7ee2a8;
+}
+.contact-status.fout {
+    color: #ff9d9d;
+}
+
 .footer {
     display: flex;
     justify-content: space-between;
@@ -448,5 +531,10 @@ span {
 @media(max-width: 450px){
     html{
         font-size: 50%;
+    }
+}
+@media (max-width: 617px) {
+    .contact-form {
+        grid-template-columns: 1fr;
     }
 }
