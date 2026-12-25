@@ -166,7 +166,8 @@ span {
 }
 .about-img img {
     width: 25rem;  /* Shrinks the image width */
-    height: 45rem; /* Maintains the aspect ratio */
+    height: 45rem;
+    object-fit: cover;
     border-color: #59b2f4;
     border-radius: 1.5rem;
 }
@@ -232,7 +233,7 @@ span {
 }
 .portfolio-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     align-items: center;
     gap: 2.5rem;
 }
@@ -241,9 +242,12 @@ span {
     border-radius: 2rem;
     box-shadow: 0 0 1rem var(--bg-color);
     display: flex;
+    overflow: hidden;
 }
 .portfolio-box img{
     width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     transition: .5s ease;
     opacity: 0.7;
 }
@@ -293,40 +297,21 @@ span {
     font-size: 2rem;
     color: var(--snd-bg-color);
 }
+.Contact {
+    min-height: auto;
+    padding-bottom: 10rem;
+}
 .Contact h2{
     margin-bottom: 3rem;
 }
-.Contact form {
-    max-width: 70rem ;
-    margin: 1rem auto;
+.contact-content {
+    max-width: 70rem;
+    margin: 0 auto;
     text-align: center;
-    margin-bottom: 3rem;
 }
-.Contact form .input-box{
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-}
-.Contact form .input-box input,
-.Contact form textarea{
-    width: 100%;
-    padding: 1.5rem;
+.contact-content p {
     font-size: 1.6rem;
-    color: var(--text-color);
-    background: Var(--snd-bg-color);
-    border-radius: .8rem;
-    margin: .7rem 0 ;
-}
-.Contact form .input-box input
-{
-    width: 49%;
-}
-.Contact form textarea{
-    resize: none;
-}
-.Contact form .button {
-    margin-top: 2rem;
-    cursor: pointer;
+    margin-bottom: 3rem;
 }
 
 .footer {
@@ -419,6 +404,7 @@ span {
 
     .home-img img {
         width: 70vw;
+        height: 70vw;
         margin-top: 4rem;
     }
 
@@ -449,6 +435,7 @@ span {
     }
     .home-img img{
         width: 80vw;
+        height: 80vw;
         margin-top: 8rem;
     }
     .about-img img{
@@ -460,8 +447,12 @@ span {
     html{
         font-size: 50%;
     }
-    .Contact form .input-box input{
-        width: 100%;
-
+}
+/* Op telefoons en tablets kun je niet hoveren: laat de tekst bij de projecten altijd zien */
+@media (hover: none) {
+    .portfolio-box .portfolio-layer {
+        opacity: 1;
+        background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.82));
+        padding: 0 1.5rem;
     }
 }

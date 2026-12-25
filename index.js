@@ -43,7 +43,7 @@ ScrollReveal({
 
 // Bepaal uit welke richting elementen in beeld verschijnen
 ScrollReveal().reveal('.home-content, heading', { origin: 'top' }); // Vanaf boven
-ScrollReveal().reveal('.home-img, .service-container, .portfolio-box, .Contact form', { origin: 'bottom' }); // Vanaf onder
+ScrollReveal().reveal('.home-img, .service-container, .portfolio-box, .contact-content', { origin: 'bottom' }); // Vanaf onder
 ScrollReveal().reveal('.home-contact h1, .about-img', { origin: 'left' }); // Vanaf links
 ScrollReveal().reveal('.home-contact p, .about-content', { origin: 'right' }); // Vanaf rechts
 
